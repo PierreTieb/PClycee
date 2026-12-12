@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labo acide-base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Colonne de gauche : réglages ===== -->
+  <aside class="side">
+    <header class="brand">
+      <h1>Labo acide-base</h1>
+      <p>Choisis les espèces, règle les quantités et ouvre les fenêtres pour comprendre ce qui se passe.</p>
+    </header>
+
+    <section class="card setup">
+      <div class="sheet__top"><span>Réglages</span><button type="button" class="btn btn--small sheet__close">Voir les résultats</button></div>
+      <div class="seg" id="mode" role="radiogroup" aria-label="Type de réaction">
+        <button type="button" data-mode="acid-water">Acide + eau</button>
+        <button type="button" data-mode="base-water">Base + eau</button>
+        <button type="button" data-mode="acid-base">Acide + base</button>
+      </div>
+
+      <div class="sol sol--acid" id="sol1">
+        <label class="sol__lbl" for="acid">Solution acide</label>
+        <select id="acid" class="sel"></select>
+        <div class="sl"><span>Concentration c<sub>A</sub></span><input type="range" id="c1" min="0" max="12" step="1"><output id="c1o"></output></div>
+        <div class="sl"><span>Volume V<sub>A</sub></span><input type="range" id="V1" min="10" max="100" step="5"><output id="V1o"></output></div>
+        <p class="sol__n" id="n1"></p>
+      </div>
+
+      <div class="sol sol--base" id="sol2">
+        <label class="sol__lbl" for="base">Solution basique</label>
+        <select id="base" class="sel"></select>
+        <div class="sl"><span>Concentration c<sub>B</sub></span><input type="range" id="c2" min="0" max="12" step="1"><output id="c2o"></output></div>
+        <div class="sl"><span>Volume V<sub>B</sub></span><input type="range" id="V2" min="10" max="100" step="5"><output id="V2o"></output></div>
+        <p class="sol__n" id="n2"></p>
+      </div>
+
+      <details class="prod" id="prod">
+        <summary>Ajouter des produits dès le départ</summary>
+        <p class="prod__hint">Utile pour voir une évolution dans le sens indirect (Q<sub>r,i</sub> &gt; K).</p>
+        <div id="prodRows"></div>
+      </details>
+
+      <button type="button" class="btn btn--ghost" id="random">Situation au hasard</button>
+    </section>
+
+    <section class="card summary" id="summary" aria-live="polite"></section>
+  </aside>
+
+  <!-- ===== Fenêtres ===== -->
+  <main class="board">
+    <div class="board__top">
+      <span>Fenêtres</span>
+      <button type="button" class="btn btn--guide" id="guideBtn">Mode guidé</button>
+      <button type="button" class="btn btn--small" id="openAll">Tout ouvrir</button>
+      <button type="button" class="btn btn--small" id="closeAll">Tout fermer</button>
+    </div>
+    <section class="card guide" id="guide" hidden></section>
+    <div class="col" id="colA"></div>
+  </main>
+</div>
+
+<!-- ===== Téléphone : barre fixe en bas + panneau coulissant ===== -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="dock" id="dock">
+  <div class="dock__info" id="dockInfo"></div>
+  <button type="button" class="btn dock__btn" id="dockBtn">Réglages</button>
+</div>
+
+<script src="js/chem.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
