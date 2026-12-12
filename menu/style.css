@@ -1,0 +1,75 @@
+/* ===== La Physique Chimie au lycée : menu principal =====
+   Même construction que Physique Chimie en poche (titre centré, grands boutons illustrés aux coins arrondis),
+   dans un style plus sobre pour le lycée : fond ardoise quadrillé (comme les applis de chapitre), polices Sora et Figtree. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: #1E2A38; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+html, body { margin: 0; padding: 0; color: #EEF2F6; font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 600; }
+body {
+  min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255,255,255,.10), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, #33404E, #1E2A38);
+  background-attachment: fixed;
+}
+
+.menu {
+  width: 100%; max-width: 980px; margin: 0 auto;
+  padding: calc(56px + env(safe-area-inset-top, 0px)) 20px calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Titre */
+.titre { text-align: center; margin: 0 auto 44px; max-width: 760px; }
+.titre h1 {
+  margin: 0; color: #FFFFFF; font-family: 'Sora', 'Figtree', system-ui, sans-serif; font-weight: 700;
+  font-size: clamp(1.7rem, 6.4vw, 3.2rem); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance;
+}
+/* Petit filet aux couleurs de l'échelle de pH sous le titre */
+.titre h1::after {
+  content: ''; display: block; width: 120px; height: 5px; margin: 18px auto 0; border-radius: 3px;
+  background: linear-gradient(90deg, #D9463B, #EE7B2A, #F2C94C, #47B26B, #2A9D8F, #2F6FD6, #6B4CC2);
+}
+.titre p { margin: 16px 0 0; color: #C9D3DD; font-weight: 600; font-size: 1.12rem; line-height: 1.4; text-wrap: balance; }
+
+/* Boutons des chapitres : l'illustration en fond, le titre centré par-dessus */
+.chapitres { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.chapitre {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 19 / 10; padding: 28px; border-radius: 26px;   /* proportions de l'illustration : rien n'est rogné */ text-align: center; text-decoration: none;
+  border: 2px solid rgba(255,255,255,.22);
+  background: var(--fond) center / cover no-repeat;
+  box-shadow: 0 16px 34px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.4);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+/* Voile au centre de l'illustration pour que le titre reste lisible */
+.chapitre::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--voile); }
+.chapitre:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.45); box-shadow: 0 22px 40px rgba(0,0,0,.42), inset 0 0 0 1px rgba(0,0,0,.4); }
+.chapitre:active { transform: translateY(2px); }
+.chapitre:focus-visible { outline: 4px solid #FFFFFF; outline-offset: 3px; }
+.chapitre__titre {
+  font-family: 'Sora', 'Figtree', sans-serif; font-weight: 700; font-size: clamp(1.45rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.01em;
+  max-width: 56%; color: #FFFFFF; text-wrap: balance;   /* sur deux lignes, entre la verrerie */ text-shadow: 0 2px 12px rgba(10,16,24,.85), 0 0 3px rgba(10,16,24,.6);
+}
+
+/* Les Réactions Acide-Base : paillasse de nuit, erlenmeyer acide, bécher basique, échelle de pH */
+.chapitre--acide-base {
+  --fond: url("encadre-acide-base.svg");
+  --voile: radial-gradient(ellipse 48% 40% at 50% 47%, rgba(18,26,36,.78), rgba(18,26,36,.4) 62%, rgba(18,26,36,0) 100%);
+}
+
+/* Un bouton seul sur la dernière ligne : centré, de la largeur d'une colonne */
+.chapitres > .chapitre:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: min(100%, 680px); }
+
+/* Téléphone : les boutons les uns sous les autres */
+@media (max-width: 640px) {
+  .menu { padding-top: calc(36px + env(safe-area-inset-top, 0px)); padding-left: 16px; padding-right: 16px; }
+  .titre { margin-bottom: 30px; }
+  .titre h1::after { width: 90px; margin-top: 14px; }
+  .titre p { font-size: 1rem; }
+  .chapitres { grid-template-columns: 1fr; gap: 16px; }
+  .chapitres > .chapitre:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
+  .chapitre { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .chapitre { transition: none; } }

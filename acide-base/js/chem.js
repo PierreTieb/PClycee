@@ -1,4 +1,4 @@
-/* ===== Labo acide-base : modèle chimique =====
+/* ===== Les Réactions Acide-Base : modèle chimique =====
    - Le tableau d'avancement, Q_r et x_éq suivent le modèle du cours :
      une seule réaction AH + B ⇆ A⁻ + BH⁺, x_éq tel que Q_r(x_éq) = K.
    - Le pH et la composition détaillée viennent d'un calcul exact

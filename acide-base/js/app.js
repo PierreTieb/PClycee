@@ -1,4 +1,4 @@
-/* ===== Labo acide-base : interface ===== */
+/* ===== Les Réactions Acide-Base : interface ===== */
 (function () {
   'use strict';
   const C = window.Chem;

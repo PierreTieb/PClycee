@@ -1,4 +1,4 @@
-/* ===== Labo acide-base — mise en page ordinateur (téléphone : voir la fin du fichier) ===== */
+/* ===== Les Réactions Acide-Base — mise en page ordinateur (téléphone : voir la fin du fichier) ===== */
 :root {
   --ink: #2E3A46;
   --ink-soft: #5E6A76;
@@ -43,6 +43,8 @@ button { cursor: pointer; }
 .side { position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; display: flex; flex-direction: column; gap: 14px; }
 .brand h1 { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; margin: 4px 0 2px; letter-spacing: .2px; color: #fff; }
 .brand p { margin: 0 0 4px; color: #D3DAE1; font-size: .92rem; }
+.brand__menu { display: inline-block; margin-bottom: 2px; color: #D3DAE1; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.brand__menu:hover { color: #fff; text-decoration: underline; }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 16px 14px; }
 
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #EEF1F4; border-radius: 14px; padding: 4px; gap: 4px; margin-bottom: 14px; }
