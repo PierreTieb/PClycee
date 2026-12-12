@@ -967,20 +967,23 @@
     const ck = $('#g-check', el); if (ck) ck.addEventListener('click', check);
     el.querySelectorAll('.fld').forEach(fe => {
       const id = fe.dataset.f, inp = G.inputs[id] = G.inputs[id] || {};
-      fe.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { inp[i.dataset.k] = i.value; }));
+      fe.querySelectorAll('input').forEach(i => {
+        i.addEventListener('input', () => { inp[i.dataset.k] = i.value; });
+        if (i.type === 'number') i.addEventListener('wheel', e => { if (document.activeElement === i) e.preventDefault(); }, { passive: false });
+      });
       fe.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => { if (G.checked) return; inp.c = b.dataset.v; G.focus = [id, b.dataset.v]; renderGuide(); }));
     });
     // Navigation au clavier : ← → d'une case à l'autre, ↑ ↓ d'une ligne à l'autre, Entrée = vérifier
     const rows = [...el.querySelectorAll('.fld')].map(fe => [...fe.querySelectorAll('input:not([disabled]), .opts button:not([disabled])')]).filter(r => r.length);
     const flat = rows.flat();
     flat.forEach(ctrl => ctrl.addEventListener('keydown', e => {
-      const r = rows.findIndex(row => row.includes(ctrl)), c = rows[r].indexOf(ctrl), isIn = ctrl.tagName === 'INPUT';
+      const r = rows.findIndex(row => row.includes(ctrl)), c = rows[r].indexOf(ctrl), isIn = ctrl.tagName === 'INPUT' && ctrl.selectionStart !== null;
       let target = null;
       if (e.key === 'ArrowRight' && (!isIn || (ctrl.selectionStart === ctrl.value.length && ctrl.selectionEnd === ctrl.value.length))) target = flat[flat.indexOf(ctrl) + 1];
       else if (e.key === 'ArrowLeft' && (!isIn || (ctrl.selectionStart === 0 && ctrl.selectionEnd === 0))) target = flat[flat.indexOf(ctrl) - 1];
       else if (e.key === 'ArrowDown') target = rows[r + 1] && rows[r + 1][Math.min(c, rows[r + 1].length - 1)];
       else if (e.key === 'ArrowUp') target = rows[r - 1] && rows[r - 1][Math.min(c, rows[r - 1].length - 1)];
-      else if (e.key === 'Enter' && isIn && ck) { e.preventDefault(); check(); return; }
+      else if (e.key === 'Enter' && ctrl.tagName === 'INPUT' && ck) { e.preventDefault(); check(); return; }
       if (e.key.startsWith('Arrow') && (e.key === 'ArrowUp' || e.key === 'ArrowDown' || target)) e.preventDefault();
       if (target) { target.focus(); if (target.select) target.select(); }
     }));
@@ -1001,7 +1004,7 @@
       return '<button type="button" data-v="' + v + '" class="' + cls + '"' + dis + '>' + l + '</button>';
     }).join('') + '</span>';
     else if (f.kind === 'dec1') ctl = '<input class="in-m" data-k="m" inputmode="decimal" value="' + esc(inp.m) + '"' + dis + '>';
-    else ctl = '<input class="in-m" data-k="m" inputmode="decimal" value="' + esc(inp.m) + '"' + dis + '> × 10<sup><input class="in-e" data-k="e" inputmode="numeric" value="' + esc(inp.e) + '"' + dis + '></sup>' + (f.unit ? ' <span class="unit">' + f.unit + '</span>' : '');
+    else ctl = '<input class="in-m" data-k="m" inputmode="decimal" value="' + esc(inp.m) + '"' + dis + '> × 10<sup><input class="in-e" data-k="e" type="number" step="1" value="' + esc(inp.e) + '"' + dis + '></sup>' + (f.unit ? ' <span class="unit">' + f.unit + '</span>' : '');
     return '<div class="fld q" data-f="' + f.id + '"><label>' + f.label + '</label>' + ctl + mark + exp + '</div>';
   }
 

@@ -20,6 +20,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* Téléphone : pas de zoom au double appui (le pincement reste possible) */
+html, body, button, input, select, label, summary, a { touch-action: manipulation; }
 body {
   font-family: var(--font-body); font-weight: 600; color: var(--ink); font-size: 15px; line-height: 1.45;
   min-width: 1100px;
@@ -201,6 +203,9 @@ svg text { font-family: var(--font-body); font-weight: 700; }
 .fld label { font-weight: 800; min-width: 210px; }
 .fld input { font: inherit; font-weight: 800; border: 1.5px solid #C9D1DA; border-radius: 8px; padding: 4px 8px; width: 90px; text-align: center; }
 .fld input.in-e { width: 46px; padding: 2px 4px; font-size: .8rem; vertical-align: super; }
+/* Exposant en type="number" (pour avoir le « - » sur le clavier du téléphone) : sans flèches */
+.fld input.in-e { -moz-appearance: textfield; appearance: textfield; }
+.fld input.in-e::-webkit-inner-spin-button, .fld input.in-e::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .fld sup { line-height: 1; }
 .fld .opts { display: flex; gap: 6px; flex-wrap: wrap; }
 .fld .opts button { border: 1.5px solid #C9D1DA; background: #fff; border-radius: 10px; padding: 5px 10px; font-weight: 700; color: var(--ink); }
