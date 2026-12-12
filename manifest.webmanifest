@@ -1,0 +1,16 @@
+{
+  "name": "La Physique Chimie au lycée",
+  "short_name": "PC au lycée",
+  "description": "S'entraîner aux chapitres les plus complexes jusqu'à la terminale",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E2A38",
+  "theme_color": "#1E2A38",
+  "icons": [
+    { "src": "menu/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "menu/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "menu/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
