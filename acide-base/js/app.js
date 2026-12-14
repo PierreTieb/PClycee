@@ -81,6 +81,7 @@
     ['c1', 'c2'].forEach(k => $('#' + k).addEventListener('input', e => { S[k] = C.C_LIST[+e.target.value]; update(false); }));
     ['V1', 'V2'].forEach(k => $('#' + k).addEventListener('input', e => { S[k] = +e.target.value; update(false); }));
     $('#random').addEventListener('click', () => { randomize(); });
+    $('#lockBtn').addEventListener('click', lockSituation);
     $('#guideBtn').addEventListener('click', startGuided);
     $('#openAll').addEventListener('click', () => PANELS.forEach(p => setOpen(p, true)));
     $('#closeAll').addEventListener('click', () => PANELS.forEach(p => setOpen(p, false)));
@@ -157,21 +158,21 @@
   /* ---------- Téléphone : barre du bas et panneaux coulissants ---------- */
   function renderDock() {
     const b = document.body;
-    if (G.on) b.classList.remove('sheet-setup'); else b.classList.remove('sheet-data');
+    if (G.on && !G.edit) b.classList.remove('sheet-setup'); else b.classList.remove('sheet-data');
     dockLabel();
     $('#dockInfo').innerHTML = G.on
-      ? '<b>Mode guidé</b> · situation n° ' + G.n
+      ? '<b>Mode guidé</b> · situation n° ' + G.n + (G.edit ? ' · <b>modification</b>' : '')
       : '<span class="dock__eq">' + eqHTML(false) + '</span><span class="dock__kv">pH = ' + dec(R.pH, 2) + ' · K = ' + sci(R.K, 2) + '</span>';
   }
   function dockLabel() {
     const b = document.body;
-    $('#dockBtn').textContent = (b.classList.contains('sheet-setup') || b.classList.contains('sheet-data')) ? 'Fermer' : (G.on ? 'Données' : 'Réglages');
+    $('#dockBtn').textContent = (b.classList.contains('sheet-setup') || b.classList.contains('sheet-data')) ? 'Fermer' : (G.on && !G.edit ? 'Données' : 'Réglages');
   }
   function bindDock() {
     const b = document.body;
     const close = () => { b.classList.remove('sheet-setup', 'sheet-data'); dockLabel(); };
     $('#dockBtn').addEventListener('click', () => {
-      const cls = G.on ? 'sheet-data' : 'sheet-setup', open = !b.classList.contains(cls);
+      const cls = G.on && !G.edit ? 'sheet-data' : 'sheet-setup', open = !b.classList.contains(cls);
       close(); if (open) b.classList.add(cls); dockLabel();
     });
     $('#sheetBg').addEventListener('click', close);
@@ -436,12 +437,12 @@
     $('#qr-svg', body).innerHTML =
       '<rect x="' + L + '" y="' + T + '" width="' + (W - L - Rr) + '" height="' + (H - T - B) + '" fill="#FAFBFC" stroke="#DCE2E8"/>' +
       ticks.map(y => '<path d="M' + L + ' ' + Y(y) + 'h' + (W - L - Rr) + '" stroke="#EEF1F4"/><text x="' + (L - 6) + '" y="' + (Y(y) + 4) + '" font-size="10" text-anchor="end" fill="#5E6A76">10' + sup(y) + '</text>').join('') +
-      '<path d="M' + L + ' ' + Y(R.logK) + 'h' + (W - L - Rr) + '" stroke="#1F7A68" stroke-width="2" stroke-dasharray="6 4"/>' +
-      '<text x="' + (W - Rr - 4) + '" y="' + (Y(R.logK) - 6) + '" font-size="12" text-anchor="end" fill="#1F7A68">K = ' + sci(R.K, 2, false) + '</text>' +
+      '<path d="M' + L + ' ' + Y(R.logK) + 'h' + (W - L - Rr) + '" stroke="#B5452F" stroke-width="2" stroke-dasharray="6 4"/>' +
+      '<text x="' + (W - Rr - 4) + '" y="' + (Y(R.logK) - 6) + '" font-size="12" text-anchor="end" fill="#B5452F">K = ' + sci(R.K, 2, false) + '</text>' +
       '<path d="' + path + '" fill="none" stroke="#2E3A46" stroke-width="2.5"/>' +
       (t0 > 0.001 ? '<path d="M' + X(t0) + ' ' + T + 'v' + (H - T - B) + '" stroke="#B5BEC8" stroke-dasharray="3 3"/>' : '') +
-      '<path d="M' + X(teq) + ' ' + T + 'v' + (H - T - B) + '" stroke="#1F7A68" stroke-dasharray="2 3"/>' +
-      '<text x="' + X(teq) + '" y="' + (H - B + 28) + '" font-size="11" text-anchor="middle" fill="#1F7A68">x<tspan baseline-shift="sub" font-size="8">éq</tspan></text>' +
+      '<path d="M' + X(teq) + ' ' + T + 'v' + (H - T - B) + '" stroke="#B5452F" stroke-dasharray="2 3"/>' +
+      '<text x="' + X(teq) + '" y="' + (H - B + 28) + '" font-size="11" text-anchor="middle" fill="#B5452F">x<tspan baseline-shift="sub" font-size="8">éq</tspan></text>' +
       '<text x="' + X(0) + '" y="' + (H - B + 14) + '" font-size="10" fill="#5E6A76">' + sci(R.xmin, 2, false) + '</text>' +
       '<text x="' + X(1) + '" y="' + (H - B + 14) + '" font-size="10" text-anchor="end" fill="#5E6A76">x<tspan baseline-shift="sub" font-size="8">max</tspan> = ' + sci(R.xmax, 2, false) + '</text>' +
       (t0 > 0.03 && t0 < .9 ? '<text x="' + X(t0) + '" y="' + (H - B + 14) + '" font-size="10" text-anchor="middle" fill="#5E6A76">0</text>' : '') +
@@ -679,7 +680,7 @@
   }
 
   /* ================== MODE GUIDÉ ================== */
-  const G = { on: false, n: 0, task: null, method: null, checked: false, inputs: {}, fields: null, res: null };
+  const G = { on: false, n: 0, edit: false, mod: false, task: null, method: null, checked: false, inputs: {}, fields: null, res: null };
   const sig = (v, s) => v === 0 ? 0 : +v.toPrecision(s);
   const pHd = () => +R.pH.toFixed(2);                       // pH affiché par le pH-mètre
   function sigmaMeas() {                                     // σ affichée (mS·m⁻¹, 3 chiffres)
@@ -864,9 +865,11 @@
     $('.setup').classList.toggle('frozen', on);
     $('#prod').hidden = on && noProd();
     if (on && !noProd()) $('#prod').open = true;
+    $('#random').hidden = G.on;                 // en mode guidé, on garde la situation (« Nouvelle situation » pour en tirer une autre)
+    $('#lockBtn').hidden = !(G.on && G.edit);
   }
   function startGuided() {
-    Object.assign(G, { on: true, task: null, method: null, checked: false, inputs: {}, fields: null, res: null });
+    Object.assign(G, { on: true, edit: false, mod: false, task: null, method: null, checked: false, inputs: {}, fields: null, res: null });
     G.n++;
     guidedSituation();
     syncControls(); update(true);
@@ -875,9 +878,22 @@
     $('#guideBtn').textContent = 'Nouvelle situation';
   }
   function stopGuided() {
-    G.on = false; freeze(false);
+    G.on = false; G.edit = false; freeze(false);
     $('#guideBtn').textContent = 'Mode guidé';
     applyStates(); renderGuide(); update(true);
+  }
+  /* Modifier la situation tirée : les réglages se débloquent, puis « Bloquer » recalcule les tâches et les valeurs attendues */
+  function editSituation() {
+    Object.assign(G, { edit: true, task: null, method: null, checked: false, inputs: {}, fields: null, res: null });
+    freeze(false);
+    applyStates(); renderGuide(); renderSummary();
+    if (matchMedia('(max-width: 820px)').matches) { document.body.classList.add('sheet-setup'); dockLabel(); }
+  }
+  function lockSituation() {
+    Object.assign(G, { edit: false, mod: true, task: null, method: null, checked: false, inputs: {}, fields: null, res: null });
+    document.body.classList.remove('sheet-setup');
+    update(true); freeze(true);               // update recrée les curseurs des produits : on bloque après
+    applyStates(); renderGuide();
   }
   function selectTask(id) {
     const t = TASKS.find(x => x.id === id);
@@ -938,9 +954,13 @@
     el.hidden = !G.on;
     if (!G.on) { el.innerHTML = ''; return; }
     const t = curTask();
-    let html = '<div class="guide__head"><span class="guide__badge">Mode guidé</span><span class="note">Situation n° ' + G.n + ' — les données sont <span class="pc-only">dans la colonne de gauche</span><span class="tel-only">en haut de la page (ou bouton « Données » en bas)</span>.</span>' +
+    let html = '<div class="guide__head"><span class="guide__badge">Mode guidé</span><span class="note">Situation n° ' + G.n + (G.mod ? ' (modifiée)' : '') + ' — les données sont <span class="pc-only">dans la colonne de gauche</span><span class="tel-only">en haut de la page (ou bouton « Données » en bas)</span>.</span>' +
+      (G.edit ? '' : '<button type="button" class="btn btn--small" id="g-edit">Modifier la situation</button>') +
       '<button type="button" class="btn btn--small" id="g-quit">Quitter le mode guidé</button></div>';
-    if (!t) {
+    if (G.edit) {
+      html += '<p class="guide__ask">Modifie les réglages <span class="pc-only">dans la colonne de gauche</span><span class="tel-only">(bouton « Réglages » en bas)</span>, puis bloque la situation : les tâches possibles et les valeurs attendues seront recalculées.</p>' +
+        '<div class="row"><button type="button" class="btn btn--accent" id="g-lock">Bloquer</button></div>';
+    } else if (!t) {
       html += '<p class="guide__ask">Choisis une tâche :</p><div class="tasks">' + TASKS.map((x, i) => {
         const why = x.avail();
         return '<button type="button" class="task" data-t="' + x.id + '"' + (why ? ' disabled' : '') + '><span class="task__n">' + (i + 1) + '</span><span><b>' + x.title + '</b><span class="task__sub">' + (why || x.sub) + '</span></span></button>';
@@ -960,6 +980,8 @@
     }
     el.innerHTML = html;
     $('#g-quit', el).addEventListener('click', stopGuided);
+    const ed = $('#g-edit', el); if (ed) ed.addEventListener('click', editSituation);
+    const lk = $('#g-lock', el); if (lk) lk.addEventListener('click', lockSituation);
     el.querySelectorAll('.task').forEach(b => b.addEventListener('click', () => selectTask(b.dataset.t)));
     const ch = $('#g-change', el); if (ch) ch.addEventListener('click', () => { Object.assign(G, { task: null, method: null, checked: false, fields: null, res: null, inputs: {} }); applyStates(); renderGuide(); renderSummary(); });
     const ag = $('#g-again', el); if (ag) ag.addEventListener('click', () => { Object.assign(G, { task: null, method: null, checked: false, fields: null, res: null, inputs: {} }); applyStates(); renderGuide(); renderSummary(); update(false); });

@@ -23,7 +23,7 @@
   <aside class="side">
     <header class="brand">
       <a class="brand__menu" href="../index.html">← La Physique Chimie au lycée</a>
-      <h1>Les Réactions Acide-Base</h1>
+      <h1>Les Réactions <span style="white-space:nowrap">Acide-Base</span></h1>
       <p>Choisis les espèces, règle les quantités et ouvre les fenêtres pour comprendre ce qui se passe.</p>
     </header>
 
@@ -58,6 +58,8 @@
       </details>
 
       <button type="button" class="btn btn--ghost" id="random">Situation au hasard</button>
+      <!-- Mode guidé : visible seulement pendant « Modifier la situation » -->
+      <button type="button" class="btn btn--accent" id="lockBtn" hidden>Bloquer cette situation</button>
     </section>
 
     <section class="card summary" id="summary" aria-live="polite"></section>

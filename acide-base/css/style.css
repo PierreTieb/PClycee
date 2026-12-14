@@ -8,8 +8,8 @@
   --acid-soft: #FCE6E3;
   --base: #2F6FD6;
   --base-soft: #E2ECFB;
-  --accent: #1F7A68;
-  --accent-soft: #E1F2EE;
+  --accent: #B5452F;
+  --accent-soft: #F8E7E2;
   --warn: #C98A12;
   --ok: #2F9E5E;
   --ko: #D9463B;
@@ -29,7 +29,7 @@ body {
     radial-gradient(ellipse 70% 50% at 70% 0%, rgba(255,255,255,.10), transparent 70%),
     repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 28px),
     repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 28px),
-    linear-gradient(180deg, #4E5B68, #36414C);
+    linear-gradient(180deg, #3F2226, #24131A);
   background-attachment: fixed;
 }
 sub, sup { font-size: .72em; line-height: 0; }
@@ -181,23 +181,23 @@ svg text { font-family: var(--font-body); font-weight: 700; }
 .win__body > .sel { max-width: 440px; }
 
 /* ===== Mode guidé ===== */
-.btn--guide { background: linear-gradient(180deg, #F6C453, #E3921F); color: #3A2A06; box-shadow: 0 3px 10px rgba(0,0,0,.25); padding: 8px 16px; }
-.guide { margin-bottom: 14px; border: 3px solid #E9A93A; }
+.btn--guide { background: linear-gradient(180deg, #E4C063, #B98B22); color: #2E2105; box-shadow: 0 3px 10px rgba(0,0,0,.25); padding: 8px 16px; }
+.guide { margin-bottom: 14px; border: 3px solid #C99A2E; }
 .guide__head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .guide__head .note { margin-right: auto; }
-.guide__badge { background: #FCEBC6; color: #8A5A05; font-weight: 800; border-radius: 999px; padding: 3px 12px; font-size: .85rem; }
+.guide__badge { background: #F5EACB; color: #73550E; font-weight: 800; border-radius: 999px; padding: 3px 12px; font-size: .85rem; }
 .guide__ask { font-weight: 800; margin: 6px 0; }
 .tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .task { display: flex; gap: 10px; align-items: flex-start; text-align: left; border: 1.5px solid #D3DAE1; background: #fff; border-radius: 14px; padding: 9px 11px; color: var(--ink); font-size: .9rem; }
-.task:hover:not([disabled]) { border-color: #E3921F; background: #FFF9EC; }
+.task:hover:not([disabled]) { border-color: #C99A2E; background: #FCF8EE; }
 .task[disabled] { opacity: .5; cursor: not-allowed; }
-.task__n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: #FCEBC6; color: #8A5A05; display: grid; place-items: center; font-weight: 800; }
+.task__n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: #F5EACB; color: #73550E; display: grid; place-items: center; font-weight: 800; }
 .task__sub { display: block; font-size: .8rem; color: var(--ink-soft); font-weight: 600; }
 .guide__task { margin: 4px 0 8px; font-size: 1.05rem; }
-.linkbtn { border: none; background: none; color: #B36A00; font-weight: 800; text-decoration: underline; padding: 0 4px; font-size: .88rem; }
+.linkbtn { border: none; background: none; color: #8C6A12; font-weight: 800; text-decoration: underline; padding: 0 4px; font-size: .88rem; }
 .meth { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 800; }
 .meth button { border: 1.5px solid #C9D1DA; background: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 800; color: var(--ink); }
-.meth button.on { border-color: #E3921F; background: #FFF1D6; }
+.meth button.on { border-color: #C99A2E; background: #FFF1D6; }
 .steps { margin: 8px 0; padding-left: 22px; font-size: .92rem; }
 .steps li { margin: 3px 0; }
 .fields { display: flex; flex-direction: column; gap: 6px; }
@@ -226,8 +226,8 @@ svg text { font-family: var(--font-body); font-weight: 700; }
 .win--locked .win__head { cursor: not-allowed; }
 .win--locked .win__title, .win--locked .win__ico { opacity: .45; }
 .win--locked .win__desc { color: #9A6608; font-weight: 700; }
-.win--locked .win__plus { background: #F3E3C3; color: #8A5A05; }
-.win--inst .win__ico { background: #FCEBC6; color: #8A5A05; }
+.win--locked .win__plus { background: #EADBB4; color: #73550E; }
+.win--inst .win__ico { background: #F5EACB; color: #73550E; }
 
 /* ===== Éléments réservés au téléphone (cachés sur ordinateur) ===== */
 .dock, .sheet-bg, .sheet__top, .tel-only { display: none; }

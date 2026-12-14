@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+  <!-- Encadré « Les Titrages » : même paillasse de nuit que l'acide-base ; burette au-dessus d'un bécher rose (phénolphtaléine),
+       courbe pH = f(V) avec la méthode des tangentes à droite -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2533"/>
+      <stop offset="1" stop-color="#26364A"/>
+    </linearGradient>
+    <pattern id="grille" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="rose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F27CC0"/>
+      <stop offset="1" stop-color="#C2387F"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#fond)"/>
+  <rect width="800" height="420" fill="url(#grille)"/>
+  <ellipse cx="400" cy="195" rx="320" ry="170" fill="url(#halo)"/>
+
+  <!-- Formules très discrètes -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#FFFFFF" fill-opacity=".16" font-weight="600">
+    <text x="400" y="46" font-size="20" text-anchor="middle">n(titré) = n(titrant) à l'équivalence</text>
+    <text x="400" y="384" font-size="20" text-anchor="middle">c × V<tspan font-size="14" baseline-shift="sub">0</tspan> = c<tspan font-size="14" baseline-shift="sub">t</tspan> × V<tspan font-size="14" baseline-shift="sub">E</tspan></text>
+  </g>
+
+  <!-- Potence, burette et bécher à gauche -->
+  <g transform="translate(40 0)">
+    <rect x="10" y="372" width="150" height="10" rx="3" fill="#8D99A6" fill-opacity=".8"/>
+    <rect x="20" y="30" width="7" height="344" fill="#8D99A6" fill-opacity=".8"/>
+    <rect x="24" y="118" width="66" height="7" rx="3" fill="#8D99A6" fill-opacity=".8"/>
+    <rect x="80" y="10" width="22" height="200" rx="4" fill="#FFFFFF" fill-opacity=".07" stroke="#E8EEF5" stroke-width="3"/>
+    <rect x="83" y="64" width="16" height="143" fill="#5A93EE" fill-opacity=".75"/>
+    <g stroke="#E8EEF5" stroke-opacity=".7" stroke-width="2"><path d="M80 40h8M80 70h8M80 100h8M80 130h8M80 160h8M80 190h8"/></g>
+    <path d="M84 210h14l-4 14h-6z" fill="#FFFFFF" fill-opacity=".1" stroke="#E8EEF5" stroke-width="2.5"/>
+    <path d="M91 224v14" stroke="#E8EEF5" stroke-width="3"/>
+    <path d="M91 248q-6 9 0 13q6-4 0-13z" fill="#F27CC0"/>
+    <!-- bécher -->
+    <path d="M34 272h114v80q0 14-14 14H48q-14 0-14-14z" fill="#FFFFFF" fill-opacity=".06"/>
+    <path d="M36 300h110v52q0 12-12 12H48q-12 0-12-12z" fill="url(#rose)" fill-opacity=".9"/>
+    <path d="M36 300h110" stroke="#FFC2E4" stroke-width="2" stroke-opacity=".8"/>
+    <path d="M34 272h114v80q0 14-14 14H48q-14 0-14-14z" fill="none" stroke="#E8EEF5" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M26 272h12M144 272h12" stroke="#E8EEF5" stroke-width="4" stroke-linecap="round"/>
+    <rect x="76" y="352" width="30" height="6" rx="3" fill="#E8EEF5" fill-opacity=".7"/>
+  </g>
+
+  <!-- Courbe de titrage et méthode des tangentes à droite -->
+  <g transform="translate(570 78)">
+    <rect x="0" y="0" width="190" height="230" rx="10" fill="#FFFFFF" fill-opacity=".05" stroke="#E8EEF5" stroke-opacity=".35" stroke-width="1.5"/>
+    <g stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1">
+      <path d="M38 20v190M76 20v190M114 20v190M152 20v190M20 58h160M20 96h160M20 134h160M20 172h160"/>
+    </g>
+    <path d="M20 210H180M20 210V18" stroke="#E8EEF5" stroke-width="2.5" stroke-opacity=".85" fill="none"/>
+    <path d="M20 210l-5 0M20 18l-4 8M20 18l4 8M180 210l-8-4M180 210l-8 4" stroke="#E8EEF5" stroke-width="2" stroke-opacity=".85" fill="none"/>
+    <!-- tangentes parallèles et parallèle équidistante -->
+    <path d="M24 178L130 146" stroke="#FF7A6E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M70 86L176 54" stroke="#FF7A6E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M40 140L160 104" stroke="#5FD3A8" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/>
+    <!-- courbe pH = f(V) -->
+    <path d="M22 196C40 172 60 168 84 160S100 152 104 140L106 104C108 86 116 78 136 72S166 66 178 64" fill="none" stroke="#F2C94C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="105" cy="122" r="7" fill="none" stroke="#5FD3A8" stroke-width="3"/>
+    <path d="M105 129V210" stroke="#5FD3A8" stroke-width="2" stroke-dasharray="4 4"/>
+    <g font-family="'Segoe UI', Arial, sans-serif" font-weight="700" fill="#E8EEF5" fill-opacity=".8">
+      <text x="28" y="34" font-size="15">pH</text>
+      <text x="176" y="228" font-size="14" text-anchor="end">V</text>
+      <text x="105" y="228" font-size="14" text-anchor="middle" fill="#5FD3A8">V<tspan font-size="10" baseline-shift="sub">E</tspan></text>
+    </g>
+  </g>
+</svg>

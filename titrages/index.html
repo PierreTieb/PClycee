@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Titrages</title>
+<!-- Icône et nom quand l'appli est ajoutée à l'écran d'accueil du téléphone -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../menu/icone-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../menu/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PC au lycée">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Colonne de gauche : réglages ===== -->
+  <aside class="side">
+    <header class="brand">
+      <a class="brand__menu" href="../index.html">← La Physique Chimie au lycée</a>
+      <h1>Les Titrages</h1>
+      <p>Verse le titrant, trace la courbe et repère l'équivalence. Le mode guidé t'entraîne à lire les graphiques.</p>
+    </header>
+
+    <section class="card setup">
+      <div class="sheet__top"><span>Réglages</span><button type="button" class="btn btn--small sheet__close">Voir les résultats</button></div>
+      <div class="seg seg--2" id="act" role="radiogroup" aria-label="Activité">
+        <button type="button" data-act="titr">Titrage</button>
+        <button type="button" data-act="etal">Dosage par étalonnage</button>
+      </div>
+
+      <!-- Titrage -->
+      <div id="setTitr">
+        <label class="sol__lbl" for="reac">Réaction de titrage</label>
+        <select id="reac" class="sel"></select>
+        <div class="seg seg--4" id="suivi" role="radiogroup" aria-label="Suivi du titrage">
+          <button type="button" data-s="ph">pH-métrie</button>
+          <button type="button" data-s="cond">Conducti&shy;métrie</button>
+          <button type="button" data-s="abs">Absor&shy;bance</button>
+          <button type="button" data-s="col">Couleur</button>
+        </div>
+
+        <div class="sol sol--titre">
+          <span class="sol__lbl">Solution titrée (bécher)</span>
+          <p class="sol__name" id="titreName"></p>
+          <div class="row-c0">
+            <div class="sl"><span>Concentration c</span><input type="range" id="c0" min="0" step="1"><output id="c0o"></output></div>
+            <p class="sol__n" id="n0"></p>
+          </div>
+          <p class="c0-unknown">Concentration c : <b>inconnue</b> (à déterminer)</p>
+          <div class="sl"><span>Volume V<sub>0</sub></span><input type="range" id="V0" min="0" step="1"><output id="V0o"></output></div>
+          <div class="sl"><span>Eau ajoutée</span><input type="range" id="Veau" min="0" step="1"><output id="Veauo"></output></div>
+        </div>
+
+        <div class="sol sol--titrant">
+          <span class="sol__lbl">Solution titrante (burette de 25 mL)</span>
+          <p class="sol__name" id="titrantName"></p>
+          <div class="sl"><span>Concentration c<sub>t</sub></span><input type="range" id="ct" min="0" step="1"><output id="cto"></output></div>
+        </div>
+
+        <div class="sl sl--wide" id="indRow"><span>Indicateur coloré</span><select id="ind" class="sel"></select></div>
+        <label class="chk" id="thiodRow"><input type="checkbox" id="thiod"> Ajouter du thiodène (empois d'amidon)</label>
+        <p class="warn" id="warnVE"></p>
+      </div>
+
+      <!-- Dosage par étalonnage -->
+      <div id="setEtal" hidden>
+        <label class="sol__lbl" for="etal">Espèce dosée</label>
+        <select id="etal" class="sel"></select>
+        <p class="sol__n" id="etalInfo"></p>
+        <div class="sol sol--titre row-c0">
+          <div class="sl"><span>c de la solution S</span><input type="range" id="cS" min="0" max="8" step="1"><output id="cSo"></output></div>
+          <p class="sol__n">En vrai, cette concentration est inconnue : c'est elle qu'on cherche.</p>
+        </div>
+      </div>
+
+      <!-- Mode guidé : visible seulement pendant « Modifier la situation » -->
+      <button type="button" class="btn btn--accent" id="lockBtn" hidden>Bloquer cette situation</button>
+    </section>
+
+    <section class="card summary" id="summary" aria-live="polite"></section>
+  </aside>
+
+  <!-- ===== Fenêtres ===== -->
+  <main class="board">
+    <div class="board__top">
+      <span>Fenêtres</span>
+      <button type="button" class="btn btn--guide" id="guideBtn">Mode guidé</button>
+      <button type="button" class="btn btn--small" id="openAll">Tout ouvrir</button>
+      <button type="button" class="btn btn--small" id="closeAll">Tout fermer</button>
+    </div>
+    <section class="card guide" id="guide" hidden></section>
+    <div class="col" id="colA"></div>
+  </main>
+</div>
+
+<!-- ===== Téléphone : barre fixe en bas + panneau coulissant ===== -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="dock" id="dock">
+  <div class="dock__info" id="dockInfo"></div>
+  <button type="button" class="btn dock__btn" id="dockBtn">Réglages</button>
+</div>
+
+<!-- Le modèle chimique (couples, λ, pH exact) est celui de l'appli Les Réactions Acide-Base -->
+<script src="../acide-base/js/chem.js"></script>
+<script src="js/titr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
